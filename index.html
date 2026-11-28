@@ -57,16 +57,121 @@ footer{text-align:center;color:var(--mut);padding:40px 5% 90px;font-size:13px}
 .stp{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin:6px 0 14px}.stp .on{color:var(--a);font-weight:700}
 .bd{background:var(--a);color:#fff;border-radius:99px;font-size:11px;padding:1px 7px;margin-left:4px}.bd:empty{display:none}.toast{position:fixed;top:calc(84px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:16px;font-weight:600;max-width:90%;box-shadow:0 18px 40px -12px #000}
 .hide{display:none!important}
+/* CakeGhar — premium patisserie refresh. Existing application logic is unchanged. */
+:root{--bg:#fffaf5;--ink:#38251f;--card:#fff;--mut:#8b746a;--line:#f0dfd5;--a:#bd6654;--b:#e9b96f;--v:#9b6a8d;--g:linear-gradient(125deg,#b85e50 0%,#d98b72 55%,#e9b96f 100%);color-scheme:light}
+:root[data-theme="dark"]{--bg:#211916;--ink:#fff2e9;--card:#30231f;--mut:#c8aaa0;--line:#503b34;--a:#e69a82;--b:#e9b96f;--g:linear-gradient(125deg,#b85e50,#d98b72 55%,#e9b96f)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#211916;--ink:#fff2e9;--card:#30231f;--mut:#c8aaa0;--line:#503b34;--a:#e69a82;--b:#e9b96f;--g:linear-gradient(125deg,#b85e50,#d98b72 55%,#e9b96f)}}
+body{background:var(--bg);background-image:radial-gradient(ellipse at 8% 8%,rgba(238,190,161,.18),transparent 30%),radial-gradient(ellipse at 92% 25%,rgba(231,196,139,.16),transparent 28%);font-size:15px;line-height:1.65}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;letter-spacing:-.045em}
+header{width:min(1240px,94%);top:12px;padding:10px 13px 10px 22px;border-radius:20px;background:rgba(255,250,245,.86);border:1px solid rgba(240,223,213,.9);box-shadow:0 12px 40px rgba(76,43,30,.09)}
+.logo{font-size:23px;background:linear-gradient(120deg,#9e4e43,#d78a6f 65%,#bc8b43);-webkit-background-clip:text;background-clip:text}
+header a,.nv{font-size:13px;font-weight:600;padding:9px 13px}
+.btn{background:linear-gradient(120deg,#a94f45,#d17c68);box-shadow:0 12px 26px rgba(169,79,69,.22);border-radius:13px;padding:13px 22px;font-weight:700;letter-spacing:.01em}
+.btn:hover{box-shadow:0 16px 30px rgba(169,79,69,.28);transform:translateY(-3px)}.btn.o{background:rgba(255,255,255,.78);color:var(--ink);border:1px solid var(--line);box-shadow:none}.btn.s{border-radius:11px}
+.hero{width:min(1240px,94%);margin:36px auto 0;grid-template-columns:1.02fr .98fr;gap:22px;min-height:520px}
+.hl{padding:clamp(30px,5vw,66px);border:1px solid rgba(240,223,213,.85);border-radius:30px;background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(255,245,237,.94));box-shadow:0 24px 70px rgba(82,47,34,.07);display:flex;flex-direction:column;justify-content:center}
+.hl:before{width:380px;height:380px;right:-130px;top:-130px;background:radial-gradient(circle,#efc3a9 0%,rgba(239,195,169,0) 68%);filter:none;opacity:.65}
+.hl:after{content:'BAKED FRESH · MADE WITH LOVE';position:absolute;left:clamp(30px,5vw,66px);top:26px;color:#a86c5d;font-size:10px;letter-spacing:.2em;font-weight:800}
+.hl h1{font-size:clamp(48px,6.3vw,82px);line-height:.98;max-width:650px;color:#39251f}.hl h1 i{background:linear-gradient(120deg,#a84e43,#d58a70 65%,#bd914f);-webkit-background-clip:text;background-clip:text}
+.hl p{font-size:16px;line-height:1.8;max-width:470px;color:#846d63;margin:22px 0 28px}
+.chips{gap:8px;margin-top:27px}.chips span{background:#fff;border-color:#f0ded3;color:#77584d;padding:8px 13px;font-weight:600}
+.bento{grid-template-columns:1.08fr .92fr;grid-template-rows:1fr 1fr;gap:14px;min-height:500px}.bt{border-radius:25px;min-height:180px;box-shadow:0 18px 40px rgba(76,43,30,.12);background-size:cover!important;background-position:center!important;position:relative;overflow:hidden}.bt:after{content:'';position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(44,24,18,.13))}.bt:nth-child(1){grid-row:span 2;font-size:0;background-color:#efd5c5}.bt:nth-child(2),.bt:nth-child(3){font-size:0}.bt:nth-child(1):before{content:'A little slice of happiness';position:absolute;z-index:1;left:20px;bottom:19px;color:#fff;font:600 20px Fraunces,serif;text-shadow:0 2px 12px #4b2b20}
+.mq{margin:42px 0 0;border-block:1px solid #ead8cd;background:#f8eee7;color:#9a6858;padding:14px 0}.mq div{letter-spacing:.12em;text-transform:uppercase;font-size:11px}
+section{width:min(1160px,92%);padding:76px 0}section h2{font-size:clamp(34px,4vw,48px);line-height:1.1;color:var(--ink)}.sub{font-size:14px;color:var(--mut);margin:10px 0 28px}
+#menu{padding-top:76px}.tags{gap:10px}.tag{border-radius:12px;background:#fff;border-color:#eadbd1;padding:10px 17px;font-weight:650;color:#76584e;transition:.2s}.tag:hover{transform:translateY(-2px);border-color:#c47a67}.tag.on{background:#432c25;color:#fff;border-color:#432c25}
+.grid{grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:22px}.card{border:1px solid #efdfd5;border-radius:23px;padding:12px;background:#fff;box-shadow:0 8px 26px rgba(74,43,31,.035);transition:transform .28s,box-shadow .28s}.card:hover{transform:translateY(-7px);box-shadow:0 22px 48px rgba(87,48,34,.12)}
+.em{height:250px;border-radius:16px;background:linear-gradient(135deg,#f3ded1,#f8eddf);margin-bottom:16px}.card h3{font-size:21px;padding:0 5px;color:#422b24}.card p{color:#90796e;line-height:1.6;padding:0 2px;min-height:42px}.pr{color:#a84f43;font-size:17px}
+#how{padding-top:40px}.steps{gap:16px}.steps .card{padding:26px 22px;border-radius:20px;color:#755e54;line-height:1.6}.steps b{font-size:38px;margin-bottom:12px}
+.cbar{background:#38251f;border:1px solid rgba(255,255,255,.12);border-radius:17px;padding:11px 13px 11px 21px;box-shadow:0 18px 45px rgba(45,27,21,.25)}
+.panel{background:#fffaf5}.drawer{background:rgba(36,22,17,.48);backdrop-filter:blur(8px)}
+input,select,textarea{border-radius:12px;border-color:#eadbd1;background:#fff;color:#38251f}input:focus,select:focus,textarea:focus{outline:3px solid rgba(189,102,84,.15);border-color:#bd6654}
+footer{background:#f6ebe3;color:#96796d;padding:40px 5% 100px;margin-top:30px}
+.toast{background:#38251f;border-radius:13px}
+.st{background:#f9e6dc;color:#8b4c3d}.st.p{background:#e5f2df;color:#416d37}
+@media(max-width:800px){header{width:calc(100% - 20px);top:8px;padding:8px 9px 8px 14px;border-radius:16px}.logo{font-size:19px}.hero{width:92%;margin-top:22px;grid-template-columns:1fr;gap:14px}.hl{padding:58px 25px 27px;border-radius:24px}.hl:after{left:25px;top:24px;font-size:9px}.hl h1{font-size:clamp(46px,12vw,66px)}.hl p{font-size:14px;margin:16px 0 22px}.bento{min-height:340px;grid-template-rows:1fr 1fr}.bt{min-height:150px;border-radius:19px}.bt:nth-child(1){font-size:0}.mq{margin-top:28px}section{padding:55px 0}#menu{padding-top:54px}.em{height:220px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{padding:9px;border-radius:18px}.card h3{font-size:17px}.card p{font-size:12px;min-height:55px}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps .card{padding:18px}.nh{display:none}}
+@media(max-width:430px){.grid{grid-template-columns:1fr 1fr}.em{height:165px}.hl .btn{margin-bottom:8px}.chips span{font-size:10px;padding:6px 9px}.steps{gap:10px}.steps .card{font-size:13px}.steps b{font-size:30px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* Dark-mode contrast patch: overrides light-only colors from the patisserie theme. */
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#171311; --ink:#f8eee8; --card:#251d19; --mut:#c4aaa0;
+  --line:#49362f; --a:#f0a18b; --b:#e9bd7c;
+  --g:linear-gradient(125deg,#a94f45 0%,#c87561 55%,#d9a65f 100%);
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#171311; --ink:#f8eee8; --card:#251d19; --mut:#c4aaa0;
+    --line:#49362f; --a:#f0a18b; --b:#e9bd7c;
+    --g:linear-gradient(125deg,#a94f45 0%,#c87561 55%,#d9a65f 100%);
+  }
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) body{color:var(--ink)}}
+:root[data-theme="dark"] body{background-color:var(--bg);background-image:radial-gradient(ellipse at 8% 8%,rgba(190,112,88,.12),transparent 32%),radial-gradient(ellipse at 92% 25%,rgba(220,165,95,.08),transparent 30%)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) body{background-color:var(--bg);background-image:radial-gradient(ellipse at 8% 8%,rgba(190,112,88,.12),transparent 32%),radial-gradient(ellipse at 92% 25%,rgba(220,165,95,.08),transparent 30%)}}
+:root[data-theme="dark"] header{background:rgba(37,29,25,.92);border-color:var(--line);box-shadow:0 12px 40px rgba(0,0,0,.32)}
+:root[data-theme="dark"] .hl{background:linear-gradient(145deg,#2b211c,#241b17);border-color:var(--line);box-shadow:0 24px 70px rgba(0,0,0,.22)}
+:root[data-theme="dark"] .hl h1,
+:root[data-theme="dark"] .card h3{color:var(--ink)}
+:root[data-theme="dark"] .hl p,
+:root[data-theme="dark"] .card p,
+:root[data-theme="dark"] .steps .card{color:var(--mut)}
+:root[data-theme="dark"] .chips span{background:#30231e;border-color:var(--line);color:#ead8ce}
+:root[data-theme="dark"] .mq{background:#241b17;border-color:var(--line);color:#d6a18e}
+:root[data-theme="dark"] .tag{background:#2b211c;border-color:var(--line);color:var(--ink)}
+:root[data-theme="dark"] .tag.on{background:#f0a18b;color:#251712;border-color:#f0a18b}
+:root[data-theme="dark"] .card,
+:root[data-theme="dark"] .ord,
+:root[data-theme="dark"] .panel{background:var(--card);border-color:var(--line);color:var(--ink)}
+:root[data-theme="dark"] .btn.o{background:#30231e;color:var(--ink);border-color:#60483e}
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] select,
+:root[data-theme="dark"] textarea{background:#1d1714;color:var(--ink);border-color:#60483e;color-scheme:dark}
+:root[data-theme="dark"] input::placeholder,
+:root[data-theme="dark"] textarea::placeholder{color:#a98e83;opacity:1}
+:root[data-theme="dark"] footer{background:#211915;color:#c4aaa0}
+:root[data-theme="dark"] .st{background:#503329;color:#ffd0bc}
+:root[data-theme="dark"] .st.p{background:#294331;color:#b8edc2}
+:root[data-theme="dark"] .cbar{background:#f0a18b;color:#251712;border-color:#f0a18b}
+:root[data-theme="dark"] .toast{background:#f0a18b;color:#251712}
+:root[data-theme="dark"] .ok{background:#30231e;border-color:var(--line);color:var(--ink)}
+:root[data-theme="dark"] .pay label{background:#2b211c;color:var(--ink);border-color:var(--line)}
+:root[data-theme="dark"] .pay label:has(input:checked){background:var(--g);color:#fff}
+:root[data-theme="dark"] .pl+.pl{border-color:var(--line)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) header{background:rgba(37,29,25,.92);border-color:var(--line);box-shadow:0 12px 40px rgba(0,0,0,.32)}
+:root:not([data-theme="light"]) .hl{background:linear-gradient(145deg,#2b211c,#241b17);border-color:var(--line);box-shadow:0 24px 70px rgba(0,0,0,.22)}
+:root:not([data-theme="light"]) .hl h1,:root:not([data-theme="light"]) .card h3{color:var(--ink)}
+:root:not([data-theme="light"]) .hl p,:root:not([data-theme="light"]) .card p,:root:not([data-theme="light"]) .steps .card{color:var(--mut)}
+:root:not([data-theme="light"]) .chips span{background:#30231e;border-color:var(--line);color:#ead8ce}
+:root:not([data-theme="light"]) .mq{background:#241b17;border-color:var(--line);color:#d6a18e}
+:root:not([data-theme="light"]) .tag{background:#2b211c;border-color:var(--line);color:var(--ink)}
+:root:not([data-theme="light"]) .tag.on{background:#f0a18b;color:#251712;border-color:#f0a18b}
+:root:not([data-theme="light"]) .card,:root:not([data-theme="light"]) .ord,:root:not([data-theme="light"]) .panel{background:var(--card);border-color:var(--line);color:var(--ink)}
+:root:not([data-theme="light"]) .btn.o{background:#30231e;color:var(--ink);border-color:#60483e}
+:root:not([data-theme="light"]) input,:root:not([data-theme="light"]) select,:root:not([data-theme="light"]) textarea{background:#1d1714;color:var(--ink);border-color:#60483e;color-scheme:dark}
+:root:not([data-theme="light"]) input::placeholder,:root:not([data-theme="light"]) textarea::placeholder{color:#a98e83;opacity:1}
+:root:not([data-theme="light"]) footer{background:#211915;color:#c4aaa0}
+:root:not([data-theme="light"]) .st{background:#503329;color:#ffd0bc}
+:root:not([data-theme="light"]) .st.p{background:#294331;color:#b8edc2}
+:root:not([data-theme="light"]) .cbar{background:#f0a18b;color:#251712;border-color:#f0a18b}
+:root:not([data-theme="light"]) .toast{background:#f0a18b;color:#251712}
+:root:not([data-theme="light"]) .ok{background:#30231e;border-color:var(--line);color:var(--ink)}
+:root:not([data-theme="light"]) .pay label{background:#2b211c;color:var(--ink);border-color:var(--line)}
+:root:not([data-theme="light"]) .pay label:has(input:checked){background:var(--g);color:#fff}
+:root:not([data-theme="light"]) .pl+.pl{border-color:var(--line)}}
+
 </style></head><body>
 <header><div class="logo">CakeGhar 🎂</div><a href="#menu" class="nh">Menu</a><a href="#how" class="nh">How it works</a><button class="nv" id="myBtn">🔔 My orders<span id="bd" class="bd"></span></button><button class="nv" id="ownBtn">Owner</button><button class="btn s" id="cartBtn">🛒 <span id="cc">0</span></button></header>
 
 <main id="shop">
-<div class="hero"><div class="hl"><h1>Homemade cakes <i>baked with love</i></h1><p>Fresh, made-to-order cakes by Kabita for birthdays, anniversaries and every sweet moment.</p><a class="btn" href="#menu">Order a cake</a> <a class="btn o" id="cust" target="_blank" rel="noopener">Custom cake? Chat</a>
+<div class="hero"><div class="hl"><h1>Every celebration deserves <i>a beautiful cake.</i></h1><p>Handcrafted by Kabita, finished with care, and baked fresh for the moments you want to remember.</p><a class="btn" href="#menu">Order a cake</a> <a class="btn o" id="cust" target="_blank" rel="noopener">Custom cake? Chat</a>
 <div class="chips"><span>⭐ 100% homemade</span><span>🚚 Fresh delivery</span><span>🥚 Eggless on request</span></div></div>
 <div class="bento"><div class="bt" id="h1"></div><div class="bt" id="h2"></div><div class="bt" id="h3"></div></div></div>
 <div class="mq"><div id="mqi"></div></div>
-<section id="menu"><h2>Our signature cakes</h2><p class="sub">Priced per kg — pick a size and add to your order.</p><div class="tags" id="tags"></div><div class="grid" id="grid"></div></section>
-<section id="how"><h2>How it works</h2><p class="sub">Simple, personal, homemade.</p>
+<section id="menu"><h2>Find your new favourite</h2><p class="sub">Small-batch bakes, made fresh to order. Choose your cake and make it yours.</p><div class="tags" id="tags"></div><div class="grid" id="grid"></div></section>
+<section id="how"><h2>How it works</h2><p class="sub">Thoughtful from the first click to the first slice.</p>
 <div class="steps"><div class="card"><b>🎂</b>Choose cake &amp; size</div><div class="card"><b>📝</b>Add date, address &amp; message</div><div class="card"><b>💸</b>Pay by UPI, advance or on delivery</div><div class="card"><b>🚚</b>Kabita bakes &amp; delivers fresh</div></div></section>
 </main>
 
