@@ -32,3 +32,254 @@ section{padding:54px 0;width:min(1100px,92%);margin:auto}.sub{color:var(--mut);m
 .tag{padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);cursor:pointer;font:500 13px Inter;color:var(--ink)}.tag.on{background:var(--ink);color:var(--bg)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:14px;transition:.3s}.card:hover{transform:translateY(-6px);box-shadow:0 26px 50px -28px var(--a)}
+.em{height:170px;border-radius:18px;display:grid;place-items:center;font-size:76px;background:linear-gradient(135deg,#c8f2ea,#fdecc0);margin-bottom:12px;overflow:hidden}.em img{width:100%;height:100%;object-fit:cover}
+.card h3{font-size:19px;padding:0 4px}.card p{color:var(--mut);font-size:13px;margin:4px 4px 12px;min-height:40px}
+.row{display:flex;align-items:center;gap:10px;justify-content:space-between}.pr{font-weight:700;color:var(--a)}
+select,input,textarea{width:100%;padding:11px 13px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}.steps .card{padding:22px}.steps b{font-size:34px;display:block;margin-bottom:6px}
+.cbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:35;display:none;align-items:center;gap:16px;padding:10px 12px 10px 22px;border-radius:99px;background:var(--ink);color:var(--bg);box-shadow:0 18px 40px -12px #000;font-weight:600}.cbar.on{display:flex}
+.drawer{position:fixed;inset:0;z-index:50;display:none;background:#0009;backdrop-filter:blur(4px)}.drawer.on{display:block}
+.panel{position:absolute;right:0;top:0;bottom:0;width:min(460px,100%);background:var(--card);padding:calc(22px + env(safe-area-inset-top,0px)) 22px calc(22px + env(safe-area-inset-bottom,0px));overflow:auto}
+.panel label,.lb{display:block;font-size:12px;color:var(--mut);margin:12px 0 5px}
+.it{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.tot{font:700 24px Fraunces,serif;display:flex;justify-content:space-between;margin:14px 0}
+.pay{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.pay label{margin:0;border:1px solid var(--line);border-radius:14px;padding:11px 4px;text-align:center;cursor:pointer;font-size:12px;color:var(--ink)}.pay input{display:none}.pay label:has(input:checked){background:var(--g);color:#fff;border-color:transparent}
+.ok{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:12px;font-size:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:22px}.stats .card{padding:18px}.stats b{font:700 30px Fraunces,serif;display:block}
+.ord{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px;font-size:14px}
+.st{padding:3px 12px;border-radius:99px;font-size:12px;font-weight:600;background:#d7f3ef;color:#0b5e59}.st.p{background:#d9f7e3;color:#0d6b33}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.bars{display:flex;align-items:flex-end;gap:10px;height:130px}.bars div{flex:1;text-align:center;font-size:11px;color:var(--mut)}.bars i{display:block;background:var(--g);border-radius:8px 8px 3px 3px;min-height:3px;margin-bottom:4px}
+.pl{display:grid;grid-template-columns:56px 1fr 96px auto;gap:8px;align-items:center;margin:8px 0}.pl .em{height:56px;width:56px;font-size:26px;margin:0;border-radius:12px;cursor:pointer}
+.pl+.pl{border-top:1px dashed var(--line);padding-top:8px}
+footer{text-align:center;color:var(--mut);padding:40px 5% 90px;font-size:13px}
+.stp{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin:6px 0 14px}.stp .on{color:var(--a);font-weight:700}
+.bd{background:var(--a);color:#fff;border-radius:99px;font-size:11px;padding:1px 7px;margin-left:4px}.bd:empty{display:none}.toast{position:fixed;top:calc(84px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:16px;font-weight:600;max-width:90%;box-shadow:0 18px 40px -12px #000}
+.hide{display:none!important}
+</style></head><body>
+<header><div class="logo">CakeGhar 🎂</div><a href="#menu" class="nh">Menu</a><a href="#how" class="nh">How it works</a><button class="nv" id="myBtn">🔔 My orders<span id="bd" class="bd"></span></button><button class="nv" id="ownBtn">Owner</button><button class="btn s" id="cartBtn">🛒 <span id="cc">0</span></button></header>
+
+<main id="shop">
+<div class="hero"><div class="hl"><h1>Homemade cakes <i>baked with love</i></h1><p>Fresh, made-to-order cakes by Kabita for birthdays, anniversaries and every sweet moment.</p><a class="btn" href="#menu">Order a cake</a> <a class="btn o" id="cust" target="_blank" rel="noopener">Custom cake? Chat</a>
+<div class="chips"><span>⭐ 100% homemade</span><span>🚚 Fresh delivery</span><span>🥚 Eggless on request</span></div></div>
+<div class="bento"><div class="bt">🎂</div><div class="bt">🧁</div><div class="bt">🍓</div></div></div>
+<div class="mq"><div id="mqi"></div></div>
+<section id="menu"><h2>Our signature cakes</h2><p class="sub">Priced per kg — pick a size and add to your order.</p><div class="tags" id="tags"></div><div class="grid" id="grid"></div></section>
+<section id="how"><h2>How it works</h2><p class="sub">Simple, personal, homemade.</p>
+<div class="steps"><div class="card"><b>🎂</b>Choose cake &amp; size</div><div class="card"><b>📝</b>Add date, address &amp; message</div><div class="card"><b>💸</b>Pay by UPI, advance or on delivery</div><div class="card"><b>🚚</b>Kabita bakes &amp; delivers fresh</div></div></section>
+</main>
+
+<main id="own" class="hide"><section id="ownBody"></section></main>
+<main id="my" class="hide"><section id="myBody"></section></main>
+<footer>Made with ❤️ for CakeGhar · Please order at least 1 day ahead</footer>
+<div class="cbar" id="cbar"><span id="cbt"></span><button class="btn s" id="cbo">View order →</button></div>
+<div class="drawer" id="dr"><div class="panel" id="pn"></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+/* ===== SETUP: fill these 3 values (see steps) ===== */
+const SUPABASE_URL='https://yvozxncuhugejbnvdemf.supabase.co',SUPABASE_KEY='sb_publishable_JIc-jLvyXVCVSR4OfFMDeg_LRPnJsue',OWNER_EMAIL='abu.israr.khan.9@gmail.com';
+/* ================================================== */
+const CFG_OK=!SUPABASE_URL.includes('YOUR_'),IMG=id=>`${SUPABASE_URL}/storage/v1/object/public/cakes/${encodeURIComponent(id)}`;
+const DEF=[
+{id:'c1',n:'Dark Chocolate Truffle',e:'🍫',p:800,t:'Chocolate',d:'Rich ganache layers on soft cocoa sponge.'},
+{id:'c2',n:'Fresh Strawberry Cream',e:'🍓',p:750,t:'Fruit',d:'Whipped cream with juicy strawberries.'},
+{id:'c3',n:'Red Velvet',e:'❤️',p:850,t:'Special',d:'Velvety crimson sponge, cream-cheese frosting.'},
+{id:'c4',n:'Mango Mousse',e:'🥭',p:900,t:'Fruit',d:'Silky seasonal mango mousse.'},
+{id:'c5',n:'Pineapple Delight',e:'🍍',p:650,t:'Classic',d:'Light sponge, pineapple chunks and cream.'},
+{id:'c6',n:'Black Forest',e:'🍒',p:800,t:'Classic',d:'Chocolate, cherries and whipped cream.'},
+{id:'c7',n:'Butterscotch Crunch',e:'🧁',p:750,t:'Classic',d:'Caramel cream with crunchy praline.'},
+{id:'c8',n:'Rasmalai Fusion',e:'🎂',p:950,t:'Special',d:'Cardamom sponge soaked in rasmalai milk.'}];
+const W=[0.5,1,2],FL=['New','Accepted','Baking','Ready','Delivered'],PD=['Unpaid','Pending','Advance','Paid'];
+let D={wa:'',upi:'',cakes:null},cart=[],orders=[],stats=[],ed=[],db=null,assets=null,dl=null,uid=null,owner=false,tag='All',view='shop',otab='orders',done=null;
+const T={views:0,adds:{},co:0,ord:0};
+const ph91=s=>{let d=String(s||'').replace(/\D/g,'');if(d.length===11&&d[0]==='0')d=d.slice(1);return d.length===10?'91'+d:d},payL=p=>({cod:'Cash on delivery',adv:'50% advance',full:'Full payment',upi:'Full payment'}[p]||p);
+const $=s=>document.querySelector(s),C=()=>D.cakes||DEF,fc=id=>C().find(c=>c.id===id)||{n:'?',p:0,e:'🎂'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN'),fd=t=>new Date(t).toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+const total=()=>cart.reduce((s,i)=>s+fc(i.id).p*i.w,0);
+const pic=c=>c.img?`<img src="${esc(IMG(c.img))}" alt="${esc(c.n)}">`:esc(c.e||'🎂');
+let tt;const flush=()=>{clearTimeout(tt);tt=setTimeout(()=>{if(db&&uid&&!owner)db.doc('stats/'+uid).set({...T,last:Date.now()}).catch(()=>{})},2500)};
+
+function renderMenu(){
+ const cs=C(),ts=['All',...new Set(cs.map(c=>c.t).filter(Boolean))];
+ $('#tags').innerHTML=ts.map(t=>`<button class="tag ${t===tag?'on':''}" data-tag="${esc(t)}">${esc(t)}</button>`).join('');
+ $('#grid').innerHTML=cs.filter(c=>tag==='All'||c.t===tag).map(c=>`<div class="card"><div class="em">${pic(c)}</div><h3>${esc(c.n)}</h3><p>${esc(c.d)}</p>
+ <div class="row" style="padding:0 4px"><span class="pr">${inr(c.p)}/kg</span><select id="w-${esc(c.id)}" style="width:92px">${W.map(w=>`<option value="${w}"${w===1?' selected':''}>${w} kg</option>`).join('')}</select></div>
+ <button class="btn s" style="margin-top:12px;width:100%;padding:11px" data-add="${esc(c.id)}" ${c.off?'disabled':''}>${c.off?'Sold out today':'Add to order'}</button></div>`).join('');
+ $('#mqi').innerHTML=Array(12).fill(cs.map(c=>esc(c.e)+' '+esc(c.n)).join(' · ')+' · ').join('');
+ $('#cc').textContent=cart.length;$('#cbar').classList.toggle('on',cart.length>0&&view==='shop');$('#cbt').textContent=cart.length+' item'+(cart.length>1?'s':'')+' · '+inr(total());
+ $('#cust').href='https://wa.me/'+ph91(D.wa)+'?text='+encodeURIComponent('Hi Kabita! I want a custom cake.');
+}
+const optS=i=>[i.egg&&'Eggless',i.shape||'Round',i.msg&&`“${i.msg}”`].filter(Boolean).join(', ');
+const fresh=()=>({name:'',phone:'',addr:'',date:'',special:'',pay:'cod',tid:'',paid:false,file:null,ocr:null,ad:{candles:false,knife:false}});
+let F=fresh(),stp=1;
+const dueAmt=()=>F.pay==='adv'?Math.round(total()/2):F.pay==='full'?total():0,er=m=>{const e=$('#er');if(e)e.textContent=m};
+const ocrHtml=()=>!F.file?'':!F.ocr?'⏳ Reading your screenshot…':F.ocr.err?'📷 Screenshot attached — the shop will check it.':`🔎 We read: ${F.ocr.amtOk?'✅ amount matches':'⚠️ amount not found'} ${F.ocr.date?'· 📅 '+esc(F.ocr.date):''} ${F.ocr.time?'· 🕒 '+esc(F.ocr.time):''} ${F.ocr.id?'· ID '+esc(F.ocr.id):''}`;
+const shrink=f=>new Promise(res=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(b=>res(b||f),'image/jpeg',.85)};im.onerror=()=>res(f);im.src=URL.createObjectURL(f)});
+function parseProof(txt,due){
+ const t=txt.replace(/,/g,''),M='Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec';
+ const nums=[...t.matchAll(/\d+(?:\.\d{1,2})?/g)].map(m=>Math.round(+m[0]));
+ const id=(t.match(/\b\d{12}\b/)||t.match(/\b[A-Z0-9]{16,22}\b/)||[])[0]||'';
+ const dm=t.match(new RegExp(`\\b\\d{1,2}\\s?(?:${M})[a-z]*\\.?,?\\s?\\d{2,4}\\b`,'i'))||t.match(new RegExp(`\\b(?:${M})[a-z]*\\.?\\s\\d{1,2},?\\s\\d{2,4}\\b`,'i'))||t.match(/\b\d{1,2}[\/\-.]\d{1,2}[\/\-.]\d{2,4}\b/),tm=t.match(/\b\d{1,2}:\d{2}(?::\d{2})?\s?(?:am|pm)?/i);
+ return{amtOk:nums.includes(due),id,date:dm?dm[0]:'',time:tm?tm[0]:'',ok:/success|paid|completed|sent|debited/i.test(t)};
+}
+function collect(){
+ const v=(id,k)=>{const e=$(id);if(e)F[k]=e.value.trim()};v('#f-n','name');v('#f-p','phone');v('#f-a','addr');v('#f-d','date');v('#f-s','special');v('#f-t','tid');
+ document.querySelectorAll('[data-o]').forEach(e=>{const[i,k]=e.dataset.o.split('.');if(cart[+i])cart[+i][k]=e.type==='checkbox'?e.checked:e.value});
+ document.querySelectorAll('[data-ad]').forEach(e=>F.ad[e.dataset.ad]=e.checked);const r=document.querySelector('[name=pay]:checked');if(r)F.pay=r.value;
+}
+function openCart(){
+ const p=$('#pn');
+ if(done){p.innerHTML=`<h2>Order placed 🎉</h2><div class="ok"><b>Order ${esc(done.code)}</b> · ${inr(done.total)}<br><br>WhatsApp has opened with your order and payment details. If it didn’t open, tap below.</div><a class="btn" style="margin-top:14px;display:block;text-align:center" target="_blank" rel="noopener" href="${esc(done.url)}">Open WhatsApp</a><button class="btn o" style="margin-top:14px;width:100%" data-my>Track my order</button><button class="btn o" style="margin-top:8px;width:100%" data-close>Close</button>`;return}
+ if(!cart.length){p.innerHTML='<h2>Your order</h2><p class="sub">Your cart is empty. Pick a cake you love 🍰</p><button class="btn o" data-close>Browse cakes</button>';return}
+ const t=total(),due=dueAmt(),nav=(b,n,l)=>`<p id="er" style="color:var(--a);font-size:13px"></p><div class="row" style="gap:8px">${b?'<button class="btn o" data-go="back">← Back</button>':''}${n?`<button class="btn" data-go="next" style="flex:1">${l}</button>`:''}</div>`;
+ let h=`<div class="row"><h2>Your order</h2><button class="tag" data-close>✕</button></div><div class="stp">${['Items','Details','Payment','Confirm'].map((x,i)=>`<span class="${i+1===stp?'on':''}">${i+1}. ${x}</span>`).join('')}</div>`;
+ if(stp===1)h+=cart.map((i,k)=>{const c=fc(i.id);return `<div class="ord"><div class="row"><b>${esc(c.e)} ${esc(c.n)} · ${i.w} kg</b><span>${inr(c.p*i.w)} <button class="tag" data-rm="${k}">✕</button></span></div><div class="row" style="gap:8px;margin-top:8px"><label style="margin:0;display:flex;gap:6px;align-items:center;white-space:nowrap;color:var(--ink)"><input type="checkbox" style="width:auto" data-o="${k}.egg" ${i.egg?'checked':''}>Eggless</label><select data-o="${k}.shape">${['Round','Heart','Square'].map(s=>`<option ${s===(i.shape||'Round')?'selected':''}>${s}</option>`).join('')}</select></div><input style="margin-top:8px" data-o="${k}.msg" placeholder="Message on cake (e.g. Happy Birthday Riya)" value="${esc(i.msg||'')}"></div>`}).join('')+`<label>Extras (free)</label><div class="row" style="justify-content:flex-start;gap:18px"><label style="margin:0;color:var(--ink)"><input type="checkbox" style="width:auto" data-ad="candles" ${F.ad.candles?'checked':''}> Candles</label><label style="margin:0;color:var(--ink)"><input type="checkbox" style="width:auto" data-ad="knife" ${F.ad.knife?'checked':''}> Knife</label></div><div class="tot"><span>Total</span><span>${inr(t)}</span></div>`+nav(0,1,'Next: your details →');
+ if(stp===2)h+=`<label>Your name</label><input id="f-n" value="${esc(F.name)}"><label>WhatsApp number</label><div class="row" style="gap:6px"><b>+91</b><input id="f-p" type="tel" inputmode="numeric" placeholder="10-digit number" value="${esc(F.phone)}"></div><label>Delivery address (or “pickup”)</label><textarea id="f-a" rows="2">${esc(F.addr)}</textarea><label>Date needed</label><input id="f-d" type="date" min="${new Date().toISOString().slice(0,10)}" value="${esc(F.date)}"><label>Special request (optional)</label><textarea id="f-s" rows="2" placeholder="Theme, colours, allergies, delivery time…">${esc(F.special)}</textarea>`+nav(1,1,'Next: payment →');
+ if(stp===3)h+=`<label>How would you like to pay?</label><div class="pay">${[['cod','Cash on delivery'],['adv','50% advance'],['full','Full payment']].map(([v,l])=>`<label><input type="radio" name="pay" value="${v}" ${F.pay===v?'checked':''}>${l}</label>`).join('')}</div><div class="tot"><span>Total</span><span>${inr(t)}</span></div>`+nav(1,1,'Next →');
+ if(stp===4){
+  h+=`<div class="ok"><b>Summary</b><br>${cart.map(i=>esc(fc(i.id).n)+' '+i.w+'kg ('+esc(optS(i))+')').join('<br>')}<br>📍 ${esc(F.addr)} · 📅 ${esc(F.date)}${F.special?'<br>📝 '+esc(F.special):''}<br><b>Total ${inr(t)}</b> · ${payL(F.pay)}</div>`;
+  if(F.pay==='cod')h+=`<div class="ok">Pay ${inr(t)} in cash or UPI when your cake is delivered.</div><p id="er" style="color:var(--a);font-size:13px"></p><button class="btn" id="place" style="width:100%">Place order &amp; send on WhatsApp</button>`;
+  else if(!D.upi)h+=`<div class="ok">Online payment isn’t available yet — please go back and choose Cash on delivery.</div>`;
+  else{h+=`<div class="ok">Pay <b>${inr(due)}</b> to <b>${esc(D.upi)}</b><br><a class="btn s" style="margin-top:8px" href="upi://pay?pa=${encodeURIComponent(D.upi)}&pn=CakeGhar&am=${due}&cu=INR">Pay with UPI app</a> <button class="btn s o" style="margin-top:8px" id="cp">Copy UPI ID</button><br><div id="qr" style="margin-top:10px;display:inline-block;background:#fff;padding:8px;border-radius:12px"></div></div>`;
+   h+=!F.paid?`<button class="btn" id="ip" style="width:100%;margin-top:12px">✅ I have paid</button>`:`<div class="ok"><b>Help us confirm your payment</b><br>Upload a screenshot of the payment <u>or</u> type the UPI reference ID.<label>Payment screenshot</label><input type="file" id="f-img" accept="image/*"><div id="ocr" style="font-size:13px;margin-top:6px">${ocrHtml()}</div><label>Or UPI reference ID</label><input id="f-t" value="${esc(F.tid)}" placeholder="12-digit transaction ID"></div><p id="er" style="color:var(--a);font-size:13px"></p><button class="btn" id="place" style="width:100%">Place order &amp; send on WhatsApp</button>`}
+  h+=`<button class="btn o" data-go="back" style="width:100%;margin-top:10px">← Back</button>`;
+ }
+ p.innerHTML=h;p.scrollTop=0;renderPb();
+}
+function renderPb(){const q=$('#qr');if(q&&window.QRCode&&D.upi){q.innerHTML='';new QRCode(q,{text:`upi://pay?pa=${D.upi}&pn=CakeGhar&am=${dueAmt()}&cu=INR`,width:130,height:130})}}
+async function place(){
+ collect();const t=total(),due=dueAmt(),pay=F.pay,tid=F.tid,ph=ph91(F.phone);
+ if(!ph91(D.wa)){er('Ordering is not set up yet — please contact the shop directly.');return}
+ if(pay!=='cod'&&!F.file&&tid.length<6){er('Please upload the payment screenshot or type the UPI reference ID.');return}
+ const code='KC'+Math.floor(1000+Math.random()*9000),items=cart.map(i=>({n:fc(i.id).n,w:i.w,amt:fc(i.id).p*i.w,o:optS(i)})),ad=Object.keys(F.ad).filter(k=>F.ad[k]).join(' + ');
+ const ocr=F.ocr&&!F.ocr.err?`Auto-read: ${F.ocr.amtOk?'amount OK':'amount NOT found'}${F.ocr.date?', '+F.ocr.date:''}${F.ocr.time?' '+F.ocr.time:''}`:'';
+ let proof='';if(F.file&&db&&uid){er('Uploading your screenshot…');try{const pth=`${uid}/${code}-${Math.random().toString(36).slice(2,10)}.jpg`;const{error}=await SB.storage.from('proofs').upload(pth,F.file,{contentType:'image/jpeg'});if(!error)proof=pth}catch(_){}}
+ const pl=pay==='cod'?`Cash on delivery – ${inr(t)} to pay`:`${payL(pay)} ${inr(due)} paid via UPI`+(F.file?'\n🧾 Payment screenshot uploaded'+(proof?'':' (upload failed — customer will send it here)')+(ocr?'\n'+ocr:''):'')+(tid?`\nPayment ID: ${tid}`:'')+(pay==='adv'?`\nBalance on delivery: ${inr(t-due)}`:'');
+ const msg=`Hi! New order ${code}\n`+items.map(i=>`• ${i.n} ${i.w}kg – ${inr(i.amt)} (${i.o})`).join('\n')+(ad?`\nExtras: ${ad}`:'')+`\nTotal: ${inr(t)}\n${pl}\nName: ${F.name}\nPhone: +${ph}\nAddress: ${F.addr}\nDate: ${F.date}`+(F.special?`\nRequest: ${F.special}`:'')+`\n🔗 Open order & payment proof: ${SITE}#o=${code}`;
+ const url='https://wa.me/'+ph91(D.wa)+'?text='+encodeURIComponent(msg);
+ const o={code,name:F.name,phone:ph,addr:F.addr,date:F.date,note:F.special,addons:ad,items,total:t,pay,payId:tid,proof,ocr,status:'New',paid:pay==='cod'?'Unpaid':'Pending',ts:Date.now()};
+ T.ord++;flush();
+ if(db&&uid){try{const r=db.doc('orders/'+uid),sn=await r.get();await r.set({list:[...((sn.exists&&sn.data().list)||[]),o]})}catch(e){}}
+ window.open(url,'_blank');setSeen(code,'New|'+o.paid);
+ done={code,total:t,url};cart=[];F=fresh();stp=1;renderMenu();openCart();loadMine();
+}
+/* ---------- customer account, tracking, notifications ---------- */
+const SITE=location.origin+location.pathname;
+let mine=[],seen={},toasted={},anon=true,acct='',raw=[],states={},focus='';
+const ordList=()=>focus?[...orders.filter(o=>o.code===focus),...orders.filter(o=>o.code!==focus)]:orders;
+const rebuild=()=>{orders=raw.map(o=>({...o,status:'New',paid:o.pay==='cod'?'Unpaid':'Pending',...((states[o.uid]||{})[o.code]||{})})).sort((a,b)=>b.ts-a.ts);renderOwner()};
+const sig=o=>o.status+'|'+o.paid,sk=()=>'cg_seen_'+uid;
+const saveSeen=()=>{try{localStorage.setItem(sk(),JSON.stringify(seen))}catch(_){}};
+const setSeen=(c,v)=>{seen[c]=v;saveSeen()};
+const badge=()=>{const n=mine.filter(o=>seen[o.code]!==sig(o)).length,b=$('#bd');if(b)b.textContent=n||''};
+const markAllSeen=()=>{mine.forEach(o=>seen[o.code]=sig(o));saveSeen();badge()};
+const toast=m=>{const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),7000)};
+const STM={Accepted:'accepted ✅',Baking:'is being baked 🎂',Ready:'is ready 🎉',Delivered:'delivered ❤️'};
+async function loadMine(){
+ if(!db||!uid||owner)return;
+ try{const a=await db.doc('orders/'+uid).get(),b=await db.doc('orderstate/'+uid).get(),st=(b.exists&&b.data())||{};
+  const list=((a.exists&&a.data().list)||[]).map(o=>({...o,status:'New',paid:o.pay==='cod'?'Unpaid':'Pending',...(st[o.code]||{})})).sort((x,y)=>y.ts-x.ts);
+  list.forEach(o=>{const s0=seen[o.code];if(s0!==undefined&&s0!==sig(o)&&!toasted[o.code+sig(o)]){toasted[o.code+sig(o)]=1;const[ps,pp]=s0.split('|');
+   if(o.status!==ps&&STM[o.status])toast(`Order ${o.code} ${STM[o.status]}`);else if(pp!==o.paid&&/Paid|Advance/.test(o.paid))toast(`Payment confirmed for order ${o.code} ✅`)}});
+  mine=list;try{localStorage.setItem('cg_mine_'+uid,JSON.stringify(list))}catch(_){}badge();renderMy()}catch(_){}
+}
+function renderMy(){
+ if(view!=='my')return;const b=$('#myBody'),steps=['New','Accepted','Baking','Ready','Delivered'],lab={New:'Placed'};
+ b.innerHTML=`<div class="row"><h2>My orders</h2><button class="btn s o" id="back">← Shop</button></div><div class="ok" style="margin:14px 0">${anon?`<b>Save your orders</b> — create an account to see them on any phone.<input id="ac-e" type="email" placeholder="Email" style="margin-top:8px"><input id="ac-p" type="password" placeholder="Password (min 6 characters)" style="margin-top:6px"><div class="acts"><button class="btn s" id="ac-new">Create account</button><button class="btn s o" id="ac-in">Log in</button></div><p id="ac-er" style="color:var(--a);font-size:13px;margin:6px 0 0"></p>`:`Signed in as <b>${esc(acct)}</b> <button class="btn s o" id="ac-out" style="margin-left:6px">Sign out</button>`}</div>`+
+ (mine.length?mine.map(o=>{const k=steps.indexOf(o.status),okp=/Paid|Advance/.test(o.paid);return `<div class="ord"><div class="row"><b>${esc(o.code)}</b><span class="st ${okp?'p':''}">${o.pay==='cod'?'Pay on delivery':okp?'Payment confirmed ✅':'Payment being verified'}</span></div><div style="color:var(--mut)">${(o.items||[]).map(i=>esc(i.n)+' '+esc(i.w)+'kg').join(', ')} · ${inr(o.total)}<br>📅 ${esc(o.date)}</div><div class="stp" style="margin-top:12px">${steps.map((s,i)=>`<span class="${i<=k?'on':''}">${i<=k?'●':'○'} ${lab[s]||s}</span>`).join('')}</div></div>`}).join(''):'<p class="sub">No orders yet — pick a cake from the shop 🎂</p>');
+}
+/* ---------- owner ---------- */
+const bill=o=>`<!DOCTYPE html><html><body style="font-family:sans-serif;max-width:520px;margin:30px auto;color:#222"><h2 style="margin:0">CakeGhar 🎂</h2><p style="color:#777">Bill ${esc(o.code)} · ${fd(o.ts)}</p><p><b>${esc(o.name)}</b><br>${esc(o.phone)}<br>${esc(o.addr)}</p><table width="100%" cellpadding="6" style="border-collapse:collapse">${(o.items||[]).map(i=>`<tr style="border-bottom:1px solid #eee"><td>${esc(i.n)} · ${esc(i.w)} kg</td><td align="right">${inr(i.amt)}</td></tr>`).join('')}<tr><td><b>Total</b></td><td align="right"><b>${inr(o.total)}</b></td></tr></table><p>Payment status: <b>${esc(o.paid)}</b> (${payL(o.pay)}${o.payId?', ID '+esc(o.payId):''})</p><p style="color:#777">Thank you for ordering from CakeGhar ❤️</p></body></html>`;
+async function save(name,data){try{await dl.save({filename:name,data})}catch(_){}}
+async function mut(code,f){const o=orders.find(q=>q.code===code);if(!o)return;try{const n=f(o),rs=db.doc('orderstate/'+o.uid),sn=await rs.get(),st=(sn.exists&&sn.data())||{};if(n){st[code]={status:n.status,paid:n.paid};await rs.set(st)}else{delete st[code];await rs.set(st);const r=db.doc('orders/'+o.uid),s2=await r.get();await r.set({list:(s2.data().list||[]).filter(q=>q.code!==code)})}}catch(_){}}
+function renderOwner(){
+ if(view!=='own')return;const b=$('#ownBody');
+ if(!owner){b.innerHTML=`<h2>Owner login 🔒</h2><p class="sub">Only CakeGhar’s owner can sign in here.</p><label class="lb">Email</label><input id="lg-e" type="email"><label class="lb">Password</label><input id="lg-p" type="password"><p id="lg-er" style="color:var(--a);font-size:13px"></p><button class="btn" id="login">Sign in</button> <button class="btn o" id="back">← Back to shop</button>`;return}
+ const rev=orders.filter(o=>o.paid==='Paid').reduce((s,o)=>s+o.total,0),adv=orders.filter(o=>o.paid==='Advance').reduce((s,o)=>s+o.total/2,0),all=orders.reduce((s,o)=>s+o.total,0);
+ let h=`<div class="row"><h2>CakeGhar dashboard</h2><span><button class="btn s o" id="out">Sign out</button> <button class="btn s o" id="back">← Shop</button></span></div><div class="tabs">${[['orders','📦 Orders'],['bills','🧾 Bills'],['ins','📈 Insights'],['menu','🎂 Menu'],['set','⚙️ Shop settings']].map(([k,l])=>`<button class="tag ${k===otab?'on':''}" data-tab="${k}">${l}</button>`).join('')}</div>`;
+ if(otab==='orders')h+=(orders.length?ordList().map(o=>`<div class="ord" ${o.code===focus?'style="border:2px solid var(--a)"':''}><div class="row"><b>${esc(o.code)} · ${esc(o.name)}</b><span class="st">${esc(o.status)}</span></div><div>${(o.items||[]).map(i=>esc(i.n)+' '+esc(i.w)+'kg'+(i.o?' ('+esc(i.o)+')':'')).join(', ')}</div><div style="color:var(--mut)">📅 ${esc(o.date)} · 📍 ${esc(o.addr)}<br>📝 ${esc(o.note||'-')}${o.addons?' · '+esc(o.addons):''} · 💳 ${payL(o.pay)}${o.payId?' · ID '+esc(o.payId):''}${o.proof?'<br>🧾 Payment proof '+esc(o.ocr||'')+'<br><img data-pp="'+esc(o.proof)+'" alt="Payment proof" style="display:none;width:100%;max-width:300px;border-radius:12px;margin-top:6px">':''}</div>
+ <div class="row" style="margin-top:6px"><b class="pr">${inr(o.total)}</b><a href="https://wa.me/${ph91(o.phone)}" target="_blank" rel="noopener">WhatsApp</a></div><div class="acts">${FL.map(s=>`<button class="btn s ${s===o.status?'':'o'}" data-st="${esc(o.code)}|${s}">${s}</button>`).join('')}${o.paid==='Pending'?`<button class="btn s" data-cp="${esc(o.code)}">✅ Confirm payment</button>`:''}</div></div>`).join(''):'<p class="sub">No orders yet — share your link with family and friends!</p>');
+ if(otab==='bills')h+=`<div class="stats"><div class="card"><b>${inr(all)}</b>Total billed</div><div class="card"><b>${inr(rev+adv)}</b>Collected</div><div class="card"><b>${inr(all-rev-adv)}</b>Outstanding</div></div><button class="btn s o" id="csv" style="margin-bottom:14px">⬇ Export all (CSV)</button>`+orders.map(o=>`<div class="ord"><div class="row"><b>${esc(o.code)} · ${esc(o.name)}</b><b class="pr">${inr(o.total)}</b></div><div style="color:var(--mut)">${fd(o.ts)}</div><div class="acts"><span class="st ${o.paid==='Paid'?'p':''}">${esc(o.paid)}</span><button class="btn s o" data-pd="${esc(o.code)}">Change payment</button><button class="btn s o" data-bill="${esc(o.code)}">View bill</button><button class="btn s o" data-bdl="${esc(o.code)}">⬇ Download</button><button class="btn s o" data-del="${esc(o.code)}">Delete</button></div></div>`).join('');
+ if(otab==='ins'){const v=stats.reduce((s,x)=>s+(x.views||0),0),ad=stats.reduce((s,x)=>s+Object.values(x.adds||{}).reduce((a,c)=>a+c,0),0),co=stats.reduce((s,x)=>s+(x.co||0),0),am={};stats.forEach(x=>Object.entries(x.adds||{}).forEach(([k,n])=>am[k]=(am[k]||0)+n));
+  const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-6+i);return {d,n:orders.filter(o=>new Date(o.ts).setHours(0,0,0,0)===+d).length}}),mx=Math.max(1,...days.map(x=>x.n)),top=Object.entries(am).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  h+=`<div class="stats"><div class="card"><b>${stats.length}</b>Visitors</div><div class="card"><b>${v}</b>Page views</div><div class="card"><b>${ad}</b>Add to cart</div><div class="card"><b>${co}</b>Checkouts</div><div class="card"><b>${stats.length?Math.round(orders.length/stats.length*100):0}%</b>Orders per visitor</div></div>
+  <div class="card" style="margin-bottom:14px"><h3 style="margin-bottom:12px">Orders, last 7 days</h3><div class="bars">${days.map(x=>`<div><i style="height:${x.n/mx*100}px"></i>${x.n}<br>${x.d.toLocaleDateString('en-IN',{weekday:'short'})}</div>`).join('')}</div></div>
+  <div class="card"><h3 style="margin-bottom:8px">Most added cakes</h3>${top.length?top.map(([k,n])=>`<div class="it"><span>${esc(fc(k).e)} ${esc(fc(k).n)}</span><b>${n}</b></div>`).join(''):'<p class="sub">Data appears as visitors browse.</p>'}</div>`}
+ if(otab==='menu')h+=`<div class="card"><p class="lb">Tap a photo box to upload a cake photo.</p>${ed.map((c,i)=>`<div class="pl"><div class="em" data-ph="${i}">${pic(c)}</div><div><input data-i="${i}" data-f="n" value="${esc(c.n)}" placeholder="Cake name"><input data-i="${i}" data-f="d" value="${esc(c.d)}" placeholder="Description" style="margin-top:4px"></div><div><input type="number" data-i="${i}" data-f="p" value="${esc(c.p)}"><label class="lb" style="margin:4px 0 0"><input type="checkbox" data-i="${i}" data-f="off" style="width:auto" ${c.off?'checked':''}> sold out</label></div><button class="tag" data-rmc="${i}">✕</button></div>`).join('')}
+ <input type="file" id="fi" accept="image/*" class="hide"><button class="btn s o" id="addc">+ Add cake</button>
+ <button class="btn" style="margin-top:16px" id="save">Save changes</button> <span id="sv" style="font-size:13px"></span></div>`;
+ if(otab==='set')h+=`<div class="card"><h3 style="margin-bottom:4px">Shop settings</h3><p class="sub" style="margin:0 0 6px">Customer orders and payments go to these.</p><label class="lb">WhatsApp number for orders</label><div class="row" style="gap:6px"><b>+91</b><input id="s-wa" type="tel" inputmode="numeric" placeholder="10-digit number" value="${esc(String(D.wa||'').replace(/^91(?=\d{10}$)/,''))}"></div><label class="lb">UPI ID (for advance / full payment)</label><input id="s-upi" placeholder="name@bank" value="${esc(D.upi)}"><button class="btn" style="margin-top:16px" id="save">Save settings</button> <span id="sv" style="font-size:13px"></span></div>`;
+ if(otab!=='set'&&(!ph91(D.wa)||!D.upi))h=h.replace('<div class="tabs">',()=>'<div class="ok" style="border-color:var(--a);margin:0 0 12px">⚠️ Add your WhatsApp number and UPI ID in <b>Shop settings</b> so customers can order and pay.</div><div class="tabs">');
+ b.innerHTML=h;loadProofs();
+}
+async function loadProofs(){for(const im of document.querySelectorAll('img[data-pp]')){try{const{data}=await SB.storage.from('proofs').createSignedUrl(im.dataset.pp,3600);if(data){im.src=data.signedUrl;im.style.display='block'}}catch(_){}}}
+function show(v){view=v;$('#shop').classList.toggle('hide',v!=='shop');$('#own').classList.toggle('hide',v!=='own');$('#my').classList.toggle('hide',v!=='my');if(v==='my'){markAllSeen();renderMy()}$('#cbar').classList.toggle('on',v==='shop'&&cart.length>0);scrollTo(0,0);if(v==='own')ed=JSON.parse(JSON.stringify(C()));renderOwner()}
+let phI=0;
+document.addEventListener('click',async e=>{
+ const t=e.target.closest('button,a,[data-ph]');if(!t)return;const x=t.dataset;
+ if(x.tag){tag=x.tag;renderMenu()}
+ else if(x.add){cart.push({id:x.add,w:Number($('#w-'+x.add).value)});T.adds[x.add]=(T.adds[x.add]||0)+1;flush();renderMenu()}
+ else if(x.rm){collect();cart.splice(+x.rm,1);renderMenu();openCart()}
+ else if(t.id==='cartBtn'||t.id==='cbo'){if(!cart.length||done===null||true){done=null}T.co++;flush();openCart();$('#dr').classList.add('on')}
+ else if(x.close!==undefined){$('#dr').classList.remove('on');done=null}
+ else if(x.go){collect();if(x.go==='next'&&stp===2&&(!F.name||ph91(F.phone).length<12||!F.addr||!F.date)){er('Please fill name, a valid 10-digit number, address and date.');return}stp+=x.go==='next'?1:-1;openCart()}
+ else if(t.id==='ip'){collect();F.paid=true;openCart()}
+ else if(t.id==='place')place();
+ else if(t.id==='cp'||t.id==='ca'){try{await navigator.clipboard.writeText(t.id==='cp'?D.upi:x.amt);t.textContent='Copied ✓'}catch(_){t.textContent=t.id==='cp'?D.upi:'₹'+x.amt}}
+ else if(t.id==='login'){const{error}=await SB.auth.signInWithPassword({email:$('#lg-e').value.trim(),password:$('#lg-p').value});if(error)$('#lg-er').textContent=error.message;else location.reload()}
+ else if(t.id==='out'){await SB.auth.signOut();location.reload()}
+ else if(t.id==='ownBtn')show('own');else if(t.id==='back')show('shop');
+ else if(x.tab){otab=x.tab;renderOwner()}
+ else if(x.st&&db){const[i,s]=x.st.split('|'),o=orders.find(q=>q.code===i);if(o){const M={New:'has been received ✅',Accepted:'has been accepted ✅ — we will start preparing it',Baking:'is being freshly baked 🎂',Ready:'is ready 🎉 — it will be handed over / delivered shortly',Delivered:'has been delivered. Thank you for choosing CakeGhar ❤️'};window.open('https://wa.me/'+ph91(o.phone)+'?text='+encodeURIComponent(`Hi ${o.name}! Update on your order ${o.code} (${(o.items||[]).map(z=>z.n+' '+z.w+'kg').join(', ')}): your order ${M[s]}\nTrack your order: ${SITE}#my`),'_blank');await mut(i,q=>({...q,status:s}))}}
+ else if(x.pd&&db)await mut(x.pd,q=>({...q,paid:PD[(PD.indexOf(q.paid)+1)%PD.length]}));
+ else if(x.del&&db&&confirm('Delete this order?'))await mut(x.del,()=>null);
+ else if(x.cp&&db){const o=orders.find(q=>q.code===x.cp);if(o){window.open('https://wa.me/'+ph91(o.phone)+'?text='+encodeURIComponent(`Hi ${o.name}! ✅ We received your ${o.pay==='adv'?'50% advance':'payment'} for order ${o.code}. Thank you!\nTrack your order: ${SITE}#my`),'_blank');await mut(x.cp,q=>({...q,paid:q.pay==='adv'?'Advance':'Paid'}))}}
+ else if(x.my!==undefined){$('#dr').classList.remove('on');done=null;show('my')}
+ else if(t.id==='ac-new'){const{data,error}=await SB.auth.updateUser({email:$('#ac-e').value.trim(),password:$('#ac-p').value});if(error)$('#ac-er').textContent=error.message;else if(data.user&&data.user.new_email)$('#ac-er').textContent='Check your email to confirm your account.';else{anon=false;acct=$('#ac-e').value.trim();renderMy()}}
+ else if(t.id==='ac-in'){const{error}=await SB.auth.signInWithPassword({email:$('#ac-e').value.trim(),password:$('#ac-p').value});if(error)$('#ac-er').textContent=error.message;else location.reload()}
+ else if(t.id==='ac-out'){await SB.auth.signOut();location.reload()}
+ else if(t.id==='myBtn')show('my');
+ else if(x.bill){const o=orders.find(q=>q.code===x.bill);$('#pn').innerHTML=`<iframe sandbox style="width:100%;height:70vh;border:1px solid var(--line);border-radius:14px;background:#fff" srcdoc="${esc(bill(o))}"></iframe><button class="btn o" style="margin-top:12px;width:100%" data-close>Close</button>`;$('#dr').classList.add('on')}
+ else if(x.bdl&&dl){const o=orders.find(q=>q.code===x.bdl);save('bill-'+o.code+'.html',bill(o))}
+ else if(t.id==='csv'&&dl)save('kabitas-orders.csv',['Code,Date,Name,Phone,Items,Total,Payment,Paid,Status,PayID'].concat(orders.map(o=>[o.code,fd(o.ts),o.name,o.phone,(o.items||[]).map(i=>i.n+' '+i.w+'kg').join('; '),o.total,payL(o.pay),o.paid,o.status,o.payId||''].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(','))).join('\n'));
+ else if(x.ph!==undefined&&assets){phI=+x.ph;$('#fi').click()}
+ else if(t.id==='addc'){ed.push({id:'c'+Date.now(),n:'New cake',e:'🎂',p:700,t:'Classic',d:'Describe it here'});renderOwner()}
+ else if(x.rmc!==undefined){ed.splice(+x.rmc,1);renderOwner()}
+ else if(t.id==='save'&&db){try{const c={wa:$('#s-wa')?ph91($('#s-wa').value):D.wa,upi:$('#s-upi')?$('#s-upi').value.trim():D.upi,cakes:ed};await db.doc('config/main').set(c);D={...D,...c};renderMenu();$('#sv').textContent='Saved ✓'}catch(_){$('#sv').textContent='Could not save'}}
+});
+document.addEventListener('input',e=>{const x=e.target.dataset;if(x.i!==undefined)ed[+x.i][x.f]=x.f==='p'?Number(e.target.value)||0:x.f==='off'?e.target.checked:e.target.value});
+document.addEventListener('change',async e=>{if(e.target.id!=='fi'||!assets||!e.target.files[0])return;try{const r=await assets.upload(e.target.files[0]);ed[phI].img=r.id;renderOwner()}catch(_){alert('Photo upload failed')}});
+document.addEventListener('change',async e=>{if(e.target.id!=='f-img'||!e.target.files[0])return;F.file=await shrink(e.target.files[0]);F.ocr=null;$('#ocr').innerHTML=ocrHtml();
+ try{const{data}=await Tesseract.recognize(F.file,'eng');F.ocr=parseProof(data.text,dueAmt());if(F.ocr.id&&!$('#f-t').value)$('#f-t').value=F.ocr.id}catch(_){F.ocr={err:1}}
+ const o=$('#ocr');if(o)o.innerHTML=ocrHtml()});
+$('#dr').addEventListener('click',e=>{if(e.target.id==='dr'){$('#dr').classList.remove('on');done=null}});
+renderMenu();
+
+(async()=>{try{
+ if(!CFG_OK){console.warn('Supabase not configured');return}
+ window.SB=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+ let{data:{session}}=await SB.auth.getSession();
+ if(!session){session=(await SB.auth.signInAnonymously()).data.session}
+ uid=session&&session.user.id;anon=!!(session&&session.user.is_anonymous);acct=(session&&session.user.email)||'';owner=!!(session&&session.user.email&&session.user.email.toLowerCase()===OWNER_EMAIL.toLowerCase());
+ const tb=p=>p.split('/')[0],idOf=p=>p.split('/')[1];
+ const mk=p=>({async get(){const{data}=await SB.from(tb(p)).select('data').eq('id',idOf(p)).maybeSingle();return{exists:!!data,data:()=>data&&data.data}},
+  async set(v){const{error}=await SB.from(tb(p)).upsert({id:idOf(p),data:v});if(error)throw error},
+  onSnapshot(cb){const f=async()=>{try{const x=await this.get(),j=JSON.stringify(x.data&&x.data());if(j!==f.l){f.l=j;cb(x)}}catch(e){}};f();setInterval(f,20000)}});
+ db={doc:mk,collection:n=>({onSnapshot(cb){const f=async()=>{try{const{data,error}=await SB.from(n).select('id,data');if(error)throw error;const j=JSON.stringify(data);if(j!==f.l){f.l=j;cb({docs:data.map(d=>({id:d.id,data:()=>d.data}))})}}catch(e){}};f();setInterval(f,8000)}})};
+ assets={upload:async f=>{const id=Date.now()+'.'+((f.name.split('.').pop()||'jpg').replace(/\W/g,'').toLowerCase());const{error}=await SB.storage.from('cakes').upload(id,f,{contentType:f.type});if(error)throw error;return{id}}};
+ dl={save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download=filename;a.click()}};
+ if(db){
+  db.doc('config/main').onSnapshot(s=>{if(s.exists){D={...D,...s.data()};renderMenu()}},()=>{});
+  if(owner){db.collection('orders').onSnapshot(s=>{raw=s.docs.flatMap(d=>(d.data().list||[]).map(o=>({...o,uid:d.id})));rebuild()},()=>{});db.collection('orderstate').onSnapshot(s=>{states=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));rebuild()},()=>{});
+   db.collection('stats').onSnapshot(s=>{stats=s.docs.map(d=>d.data());if(otab==='ins')renderOwner()},()=>{})}
+  else if(uid){try{const sn=await db.doc('stats/'+uid).get();if(sn.exists)Object.assign(T,sn.data())}catch(_){}T.views=(T.views||0)+1;flush()}
+ }
+ if(!owner&&uid&&db){try{mine=JSON.parse(localStorage.getItem('cg_mine_'+uid)||'[]');seen=JSON.parse(localStorage.getItem(sk())||'{}')}catch(_){}badge();loadMine();setInterval(loadMine,10000)}
+ if(location.hash.startsWith('#o=')){focus=decodeURIComponent(location.hash.slice(3));show('own')}else if(location.hash==='#my')show('my');
+ renderOwner();
+}catch(_){}})();
+</script><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" onload="renderPb()"></script></body></html>
