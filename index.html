@@ -155,11 +155,11 @@ async function place(){
  if(pay!=='cod'&&!F.file&&tid.length<6){er('Please upload the payment screenshot or type the UPI reference ID.');return}
  const code='KC'+Math.floor(1000+Math.random()*9000),items=cart.map(i=>({n:fc(i.id).n,w:i.w,amt:fc(i.id).p*i.w,o:optS(i)})),ad=Object.keys(F.ad).filter(k=>F.ad[k]).join(' + ');
  const ocr=F.ocr&&!F.ocr.err?`Auto-read: ${F.ocr.amtOk?'amount OK':'amount NOT found'}${F.ocr.date?', '+F.ocr.date:''}${F.ocr.time?' '+F.ocr.time:''}`:'';
- const pl=pay==='cod'?`Cash on delivery – ${inr(t)} to pay`:`${payL(pay)} ${inr(due)} paid via UPI`+(F.file?'\n🧾 Payment screenshot uploaded (see dashboard)'+(ocr?'\n'+ocr:''):'')+(tid?`\nPayment ID: ${tid}`:'')+(pay==='adv'?`\nBalance on delivery: ${inr(t-due)}`:'');
+ let proof='';if(F.file&&db&&uid){er('Uploading your screenshot…');try{const pth=`${uid}/${code}-${Math.random().toString(36).slice(2,10)}.jpg`;const{error}=await SB.storage.from('proofs').upload(pth,F.file,{contentType:'image/jpeg'});if(!error)proof=SB.storage.from('proofs').getPublicUrl(pth).data.publicUrl}catch(_){}}
+ const pl=pay==='cod'?`Cash on delivery – ${inr(t)} to pay`:`${payL(pay)} ${inr(due)} paid via UPI`+(F.file?'\n🧾 Payment screenshot: '+(proof||'(upload failed — customer will send it here)')+(ocr?'\n'+ocr:''):'')+(tid?`\nPayment ID: ${tid}`:'')+(pay==='adv'?`\nBalance on delivery: ${inr(t-due)}`:'');
  const msg=`Hi! New order ${code}\n`+items.map(i=>`• ${i.n} ${i.w}kg – ${inr(i.amt)} (${i.o})`).join('\n')+(ad?`\nExtras: ${ad}`:'')+`\nTotal: ${inr(t)}\n${pl}\nName: ${F.name}\nPhone: +${ph}\nAddress: ${F.addr}\nDate: ${F.date}`+(F.special?`\nRequest: ${F.special}`:'');
  const url='https://wa.me/'+ph91(D.wa)+'?text='+encodeURIComponent(msg);
  window.open(url,'_blank');
- let proof='';if(F.file&&db&&uid){try{proof=`${uid}/${code}.jpg`;const{error}=await SB.storage.from('proofs').upload(proof,F.file,{contentType:'image/jpeg'});if(error)proof=''}catch(_){proof=''}}
  const o={code,name:F.name,phone:ph,addr:F.addr,date:F.date,note:F.special,addons:ad,items,total:t,pay,payId:tid,proof,ocr,status:'New',paid:pay==='full'?'Paid':pay==='adv'?'Advance':'Unpaid',ts:Date.now()};
  T.ord++;flush();
  if(db&&uid){try{const r=db.doc('orders/'+uid),sn=await r.get();await r.set({list:[...((sn.exists&&sn.data().list)||[]),o]})}catch(e){}}
@@ -209,7 +209,7 @@ document.addEventListener('click',async e=>{
  else if(x.st&&db){const[i,s]=x.st.split('|'),o=orders.find(q=>q.code===i);if(o){const M={New:'has been received ✅',Baking:'is being freshly baked 🎂',Ready:'is ready 🎉 — it will be handed over / delivered shortly',Delivered:'has been delivered. Thank you for choosing CakeGhar ❤️'};window.open('https://wa.me/'+ph91(o.phone)+'?text='+encodeURIComponent(`Hi ${o.name}! Update on your order ${o.code} (${(o.items||[]).map(z=>z.n+' '+z.w+'kg').join(', ')}): your order ${M[s]}`),'_blank');await mut(i,q=>({...q,status:s}))}}
  else if(x.pd&&db)await mut(x.pd,q=>({...q,paid:PD[(PD.indexOf(q.paid)+1)%3]}));
  else if(x.del&&db&&confirm('Delete this order?'))await mut(x.del,()=>null);
- else if(x.proof&&window.SB){const{data}=await SB.storage.from('proofs').createSignedUrl(x.proof,600);if(data){$('#pn').innerHTML=`<img src="${esc(data.signedUrl)}" style="width:100%;border-radius:14px"><button class="btn o" style="margin-top:12px;width:100%" data-close>Close</button>`;$('#dr').classList.add('on')}}
+ else if(x.proof){{$('#pn').innerHTML=`<img src="${esc(x.proof)}" style="width:100%;border-radius:14px"><button class="btn o" style="margin-top:12px;width:100%" data-close>Close</button>`;$('#dr').classList.add('on')}}
  else if(x.bill){const o=orders.find(q=>q.code===x.bill);$('#pn').innerHTML=`<iframe sandbox style="width:100%;height:70vh;border:1px solid var(--line);border-radius:14px;background:#fff" srcdoc="${esc(bill(o))}"></iframe><button class="btn o" style="margin-top:12px;width:100%" data-close>Close</button>`;$('#dr').classList.add('on')}
  else if(x.bdl&&dl){const o=orders.find(q=>q.code===x.bdl);save('bill-'+o.code+'.html',bill(o))}
  else if(t.id==='csv'&&dl)save('kabitas-orders.csv',['Code,Date,Name,Phone,Items,Total,Payment,Paid,Status,PayID'].concat(orders.map(o=>[o.code,fd(o.ts),o.name,o.phone,(o.items||[]).map(i=>i.n+' '+i.w+'kg').join('; '),o.total,payL(o.pay),o.paid,o.status,o.payId||''].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(','))).join('\n'));
