@@ -89,7 +89,7 @@ const DEF=[
 {id:'c7',n:'Butterscotch Crunch',e:'🧁',p:750,t:'Classic',d:'Caramel cream with crunchy praline.'},
 {id:'c8',n:'Rasmalai Fusion',e:'🎂',p:950,t:'Special',d:'Cardamom sponge soaked in rasmalai milk.'}];
 const W=[0.5,1,2],FL=['New','Baking','Ready','Delivered'],PD=['Unpaid','Advance','Paid'];
-let D={wa:'919999999999',upi:'kabita@upi',cakes:null},cart=[],orders=[],stats=[],ed=[],db=null,assets=null,dl=null,uid=null,owner=false,tag='All',view='shop',otab='orders',done=null;
+let D={wa:'',upi:'',cakes:null},cart=[],orders=[],stats=[],ed=[],db=null,assets=null,dl=null,uid=null,owner=false,tag='All',view='shop',otab='orders',done=null;
 const T={views:0,adds:{},co:0,ord:0};
 const ph91=s=>{let d=String(s||'').replace(/\D/g,'');if(d.length===11&&d[0]==='0')d=d.slice(1);return d.length===10?'91'+d:d},payL=p=>({cod:'Cash on delivery',adv:'50% advance',full:'Full payment',upi:'Full payment'}[p]||p);
 const $=s=>document.querySelector(s),C=()=>D.cakes||DEF,fc=id=>C().find(c=>c.id===id)||{n:'?',p:0,e:'🎂'};
@@ -121,7 +121,8 @@ function openCart(){
  <p id="er" style="color:var(--a);font-size:13px"></p><button class="btn" style="width:100%" id="place">Confirm &amp; send on WhatsApp</button><button class="btn o" style="width:100%;margin-top:8px" data-close>Keep browsing</button>`;renderPb();
 }
 async function place(){
- const g=id=>$(id).value.trim(),n=g('#f-n'),ph=ph91(g('#f-p')),a=g('#f-a'),d=g('#f-d'),m=g('#f-m'),pay=document.querySelector('[name=pay]:checked').value,tid=pay==='cod'?'':g('#f-t');
+ const g=id=>$(id).value.trim(),n=g('#f-n'),ph=ph91(g('#f-p')),a=g('#f-a'),d=g('#f-d'),m=g('#f-m'),pay=document.querySelector('[name=pay]:checked').value,tid=pay==='cod'?'':($('#f-t')?g('#f-t'):'');
+ if(!ph91(D.wa)){$('#er').textContent='Ordering is not set up yet — please contact the shop directly.';return}
  if(!n||ph.length<12||!a||!d){$('#er').textContent='Please fill name, a valid 10-digit number, address and date.';return}
  if(pay!=='cod'&&tid.length<6){$('#er').textContent='Please pay first, then enter the UPI payment ID.';return}
  const code='KC'+Math.floor(1000+Math.random()*9000),t=total(),due=pay==='adv'?Math.round(t/2):t;
@@ -136,6 +137,7 @@ async function place(){
  done={code,total:t,url};cart=[];renderMenu();openCart();
 }
 function renderPb(){const r=document.querySelector('[name=pay]:checked'),b=$('#pb');if(!r||!b)return;const t=total(),due=r.value==='adv'?Math.round(t/2):t;
+ if(r.value!=='cod'&&!D.upi){b.innerHTML='<div class="ok">Online payment isn’t available yet — please choose Cash on delivery.</div>';return}
  b.innerHTML=r.value==='cod'?`<div class="ok">Pay ${inr(t)} in cash or UPI when your cake is delivered.</div>`:`<div class="ok">Step 1 — open any UPI app (GPay, PhonePe, Paytm) and pay <b>${inr(due)}</b> to<br><b>${esc(D.upi)}</b><br><a class="btn s" style="margin-top:8px" href="upi://pay?pa=${encodeURIComponent(D.upi)}&pn=CakeGhar&am=${due}&cu=INR">Open UPI app</a> <button class="btn s o" style="margin-top:8px" id="cp">Copy UPI ID</button> <button class="btn s o" id="ca" data-amt="${due}">Copy amount</button><div id="qr" style="margin-top:12px;display:inline-block;background:#fff;padding:8px;border-radius:12px"></div><div style="font-size:12px;color:var(--mut)">Using a laptop? Scan this QR with your phone’s UPI app.</div></div><label>Step 2 — UPI payment ID (UTR)</label><input id="f-t" placeholder="12-digit transaction ID">`;
  const q=$('#qr');if(q&&window.QRCode)new QRCode(q,{text:`upi://pay?pa=${D.upi}&pn=CakeGhar&am=${due}&cu=INR`,width:130,height:130});else if(q)q.remove()}
 /* ---------- owner ---------- */
@@ -146,7 +148,7 @@ function renderOwner(){
  if(view!=='own')return;const b=$('#ownBody');
  if(!owner){b.innerHTML=`<h2>Owner login 🔒</h2><p class="sub">Only CakeGhar’s owner can sign in here.</p><label class="lb">Email</label><input id="lg-e" type="email"><label class="lb">Password</label><input id="lg-p" type="password"><p id="lg-er" style="color:var(--a);font-size:13px"></p><button class="btn" id="login">Sign in</button> <button class="btn o" id="back">← Back to shop</button>`;return}
  const rev=orders.filter(o=>o.paid==='Paid').reduce((s,o)=>s+o.total,0),adv=orders.filter(o=>o.paid==='Advance').reduce((s,o)=>s+o.total/2,0),all=orders.reduce((s,o)=>s+o.total,0);
- let h=`<div class="row"><h2>CakeGhar dashboard</h2><span><button class="btn s o" id="out">Sign out</button> <button class="btn s o" id="back">← Shop</button></span></div><div class="tabs">${[['orders','📦 Orders'],['bills','🧾 Bills'],['ins','📈 Insights'],['menu','🎂 Menu & settings']].map(([k,l])=>`<button class="tag ${k===otab?'on':''}" data-tab="${k}">${l}</button>`).join('')}</div>`;
+ let h=`<div class="row"><h2>CakeGhar dashboard</h2><span><button class="btn s o" id="out">Sign out</button> <button class="btn s o" id="back">← Shop</button></span></div><div class="tabs">${[['orders','📦 Orders'],['bills','🧾 Bills'],['ins','📈 Insights'],['menu','🎂 Menu'],['set','⚙️ Shop settings']].map(([k,l])=>`<button class="tag ${k===otab?'on':''}" data-tab="${k}">${l}</button>`).join('')}</div>`;
  if(otab==='orders')h+=(orders.length?orders.map(o=>`<div class="ord"><div class="row"><b>${esc(o.code)} · ${esc(o.name)}</b><span class="st">${esc(o.status)}</span></div><div>${(o.items||[]).map(i=>esc(i.n)+' '+esc(i.w)+'kg').join(', ')}</div><div style="color:var(--mut)">📅 ${esc(o.date)} · 📍 ${esc(o.addr)}<br>🎈 ${esc(o.note||'-')} · 💳 ${payL(o.pay)}${o.payId?' · ID '+esc(o.payId):''}</div>
  <div class="row" style="margin-top:6px"><b class="pr">${inr(o.total)}</b><a href="https://wa.me/${ph91(o.phone)}" target="_blank" rel="noopener">WhatsApp</a></div><div class="acts">${FL.map(s=>`<button class="btn s ${s===o.status?'':'o'}" data-st="${esc(o.code)}|${s}">${s}</button>`).join('')}</div></div>`).join(''):'<p class="sub">No orders yet — share your link with family and friends!</p>');
  if(otab==='bills')h+=`<div class="stats"><div class="card"><b>${inr(all)}</b>Total billed</div><div class="card"><b>${inr(rev+adv)}</b>Collected</div><div class="card"><b>${inr(all-rev-adv)}</b>Outstanding</div></div><button class="btn s o" id="csv" style="margin-bottom:14px">⬇ Export all (CSV)</button>`+orders.map(o=>`<div class="ord"><div class="row"><b>${esc(o.code)} · ${esc(o.name)}</b><b class="pr">${inr(o.total)}</b></div><div style="color:var(--mut)">${fd(o.ts)}</div><div class="acts"><span class="st ${o.paid==='Paid'?'p':''}">${esc(o.paid)}</span><button class="btn s o" data-pd="${esc(o.code)}">Change payment</button><button class="btn s o" data-bill="${esc(o.code)}">View bill</button><button class="btn s o" data-bdl="${esc(o.code)}">⬇ Download</button><button class="btn s o" data-del="${esc(o.code)}">Delete</button></div></div>`).join('');
@@ -157,8 +159,10 @@ function renderOwner(){
   <div class="card"><h3 style="margin-bottom:8px">Most added cakes</h3>${top.length?top.map(([k,n])=>`<div class="it"><span>${esc(fc(k).e)} ${esc(fc(k).n)}</span><b>${n}</b></div>`).join(''):'<p class="sub">Data appears as visitors browse.</p>'}</div>`}
  if(otab==='menu')h+=`<div class="card"><p class="lb">Tap a photo box to upload a cake photo.</p>${ed.map((c,i)=>`<div class="pl"><div class="em" data-ph="${i}">${pic(c)}</div><div><input data-i="${i}" data-f="n" value="${esc(c.n)}" placeholder="Cake name"><input data-i="${i}" data-f="d" value="${esc(c.d)}" placeholder="Description" style="margin-top:4px"></div><div><input type="number" data-i="${i}" data-f="p" value="${esc(c.p)}"><label class="lb" style="margin:4px 0 0"><input type="checkbox" data-i="${i}" data-f="off" style="width:auto" ${c.off?'checked':''}> sold out</label></div><button class="tag" data-rmc="${i}">✕</button></div>`).join('')}
  <input type="file" id="fi" accept="image/*" class="hide"><button class="btn s o" id="addc">+ Add cake</button>
- <label>WhatsApp number (91 is added automatically)</label><input id="s-wa" value="${esc(D.wa)}"><label>UPI ID</label><input id="s-upi" value="${esc(D.upi)}"><button class="btn" style="margin-top:16px" id="save">Save changes</button> <span id="sv" style="font-size:13px"></span></div>`;
- const k=document.activeElement&&document.activeElement.id;b.innerHTML=h;
+ <button class="btn" style="margin-top:16px" id="save">Save changes</button> <span id="sv" style="font-size:13px"></span></div>`;
+ if(otab==='set')h+=`<div class="card"><h3 style="margin-bottom:4px">Shop settings</h3><p class="sub" style="margin:0 0 6px">Customer orders and payments go to these.</p><label class="lb">WhatsApp number for orders</label><div class="row" style="gap:6px"><b>+91</b><input id="s-wa" type="tel" inputmode="numeric" placeholder="10-digit number" value="${esc(String(D.wa||'').replace(/^91(?=\d{10}$)/,''))}"></div><label class="lb">UPI ID (for advance / full payment)</label><input id="s-upi" placeholder="name@bank" value="${esc(D.upi)}"><button class="btn" style="margin-top:16px" id="save">Save settings</button> <span id="sv" style="font-size:13px"></span></div>`;
+ if(otab!=='set'&&(!ph91(D.wa)||!D.upi))h=h.replace('<div class="tabs">',()=>'<div class="ok" style="border-color:var(--a);margin:0 0 12px">⚠️ Add your WhatsApp number and UPI ID in <b>Shop settings</b> so customers can order and pay.</div><div class="tabs">');
+ b.innerHTML=h;
 }
 function show(v){view=v;$('#shop').classList.toggle('hide',v!=='shop');$('#own').classList.toggle('hide',v!=='own');$('#cbar').classList.toggle('on',v==='shop'&&cart.length>0);scrollTo(0,0);if(v==='own')ed=JSON.parse(JSON.stringify(C()));renderOwner()}
 let phI=0;
@@ -184,7 +188,7 @@ document.addEventListener('click',async e=>{
  else if(x.ph!==undefined&&assets){phI=+x.ph;$('#fi').click()}
  else if(t.id==='addc'){ed.push({id:'c'+Date.now(),n:'New cake',e:'🎂',p:700,t:'Classic',d:'Describe it here'});renderOwner()}
  else if(x.rmc!==undefined){ed.splice(+x.rmc,1);renderOwner()}
- else if(t.id==='save'&&db){try{await db.doc('config/main').set({wa:ph91($('#s-wa').value),upi:$('#s-upi').value.trim(),cakes:ed});$('#sv').textContent='Saved ✓'}catch(_){$('#sv').textContent='Could not save'}}
+ else if(t.id==='save'&&db){try{const c={wa:$('#s-wa')?ph91($('#s-wa').value):D.wa,upi:$('#s-upi')?$('#s-upi').value.trim():D.upi,cakes:ed};await db.doc('config/main').set(c);D={...D,...c};renderMenu();$('#sv').textContent='Saved ✓'}catch(_){$('#sv').textContent='Could not save'}}
 });
 document.addEventListener('input',e=>{const x=e.target.dataset;if(x.i!==undefined)ed[+x.i][x.f]=x.f==='p'?Number(e.target.value)||0:x.f==='off'?e.target.checked:e.target.value});
 document.addEventListener('change',async e=>{if(e.target.id!=='fi'||!assets||!e.target.files[0])return;try{const r=await assets.upload(e.target.files[0]);ed[phI].img=r.id;renderOwner()}catch(_){alert('Photo upload failed')}});
